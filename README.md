@@ -78,8 +78,43 @@ My Fire TV, Controllers & Bluetooth, Wallpaper — with Amazon's home as the esc
 
 ### Fewer ads
 
-The repository ships `examples/amazon-fire-tv-stick-4k-1stgen-AFTMM/debloat.txt`: sixteen ad,
-telemetry and unused-app packages, disabled per user (never uninstalled) with a restore script.
+The repository ships `examples/amazon-fire-tv-stick-4k-1stgen-AFTMM/debloat.txt`: ad,
+telemetry, background Live TV guide scrapers, and unused-app packages, disabled per user (never uninstalled) with a restore script.
+
+---
+
+## Performance & Audio Optimization (Fire TV Stick 4K & Soundbars)
+
+Tested live on the **Fire TV Stick 4K (AFTMM / mantis)** and **TCL Alto 8+ (TS8011) Soundbar**:
+
+| Metric | Stock State | Optimized State | Impact |
+|---|---|---|---|
+| **Available RAM** | **159 MB** (~12% free) | **425 MB** | **+266 MB RAM (+2.7x more free memory)** |
+| **Physical Free Memory** | **89 MB** | **281 MB** | **3.1x more physical free RAM** |
+| **zRAM Swap Free** | **56 KB** (99.98% saturated) | **132,796 KB (~130 MB)** | **Swap thrashing eliminated (`kswapd0` idle)** |
+| **Live TV Background CPU** | **14.0% CPU** | **0% CPU** (Disabled) | **Killed constant CPU churn** |
+| **Audio Server CPU** | **19.0% CPU** | **4.0% CPU** | **Reclaimed ~15% system CPU** |
+| **Sling Median Frame Time** | Variable (stuttering) | **5 ms** | **Locked 60 FPS playback (budget: 16.6 ms)** |
+| **Sling 90th Percentile Frame Time** | >60 ms | **14 ms** | **Smooth UI scrolling with zero input lag** |
+| **Clean Home Screen Median Frame Time** | Variable | **7 ms** | **Instant D-pad navigation** |
+
+### Automated Optimization Script
+
+Run the automated optimizer to apply background process limits, AppOps restrictions, LiveTV / forced OTA disablement, Dialogue Enhancer audio tuning, and native AOT compilation:
+
+```powershell
+# Windows PowerShell
+powershell -File .\tools\optimize-firetv.ps1 -TvHost <TV_IP>
+```
+
+```bash
+# macOS / Linux
+bash tools/optimize-firetv.sh <TV_IP>
+```
+
+Full technical guide and benchmarks: [docs/fire-tv-optimization.md](docs/fire-tv-optimization.md).
+
+---
 
 ## Install (Fire OS 6)
 

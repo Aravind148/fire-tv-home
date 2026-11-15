@@ -1,24 +1,41 @@
 # Amazon Fire TV Stick 4K (1st gen), model AFTMM (mantis), Fire OS 6.7.1.1 / Android 7.1.2 (SDK 25)
+# Also covers TCL Alto 8+ (TS8011) Soundbar with integrated Fire TV 4K.
 # Ads and telemetry only. Packages are disabled for user 0, never uninstalled. Undo with tools/restore.sh.
 # Amazon's launcher (com.amazon.tv.launcher) stays enabled: Fire OS needs it for Settings.
-# Fire OS refuses these as protected packages (SecurityException), so they are not listed:
-#   com.amazon.ftvads.deeplinking, com.amazon.device.metrics, com.amazon.device.crashmanager,
-#   com.amazon.device.logmanager, com.amazon.client.metrics
+#
+# Note on Protected Packages:
+# Fire OS refuses 'pm disable-user' for certain packages (SecurityException).
+# However, you can completely cut their background CPU/RAM via AppOps:
+#   cmd appops set com.amazon.ftvads.deeplinking RUN_IN_BACKGROUND ignore
+#   cmd appops set com.amazon.device.metrics RUN_IN_BACKGROUND ignore
+#   cmd appops set com.amazon.device.crashmanager RUN_IN_BACKGROUND ignore
+#   cmd appops set com.amazon.device.logmanager RUN_IN_BACKGROUND ignore
+#   cmd appops set com.amazon.client.metrics RUN_IN_BACKGROUND ignore
+#   cmd appops set com.amazon.device.software.ota RUN_IN_BACKGROUND ignore
+#
 # Undo everything:
 #   TV_HOST=<ip> tools/restore.sh examples/amazon-fire-tv-stick-4k-1stgen-AFTMM/debloat.txt com.amazon.tv.launcher
-# Ads
+
+# Ads & Upsell
 com.amazon.hybridadidservice      # advertising ID used for ad targeting
 com.amazon.kso.blackbird          # sponsored screensaver and lock-screen ads
 com.amazon.shoptv.client          # shopping upsell
 com.amazon.shoptv.firetv.client   # shopping upsell (Shop TV app tile)
 com.amazon.minitv.android.app     # miniTV, ad-supported free video
-# Telemetry
+
+# Telemetry & Diagnostics
 com.amazon.wirelessmetrics.service
 com.amazon.tv.fw.metrics
 com.amazon.metrics.api
 com.amazon.perfcollection
 com.amazon.connectivitydiag
 com.amazon.client.metrics.api
+com.amazon.dp.logger              # background diagnostic event logger
+
+# Heavy Background CPU Consumers (Safe to disable on custom launchers)
+com.amazon.tv.livetv              # Live TV guide scraper (burns 14% continuous CPU and 46MB RAM)
+com.amazon.tv.forcedotaupdater.v2 # Forced OTA updater (protects custom launcher from being uninstalled)
+
 # Unused preinstalled apps (hidden from the launcher, reversible)
 com.amazon.bueller.music          # Amazon Music
 com.amazon.gamehub                # Game Hub
