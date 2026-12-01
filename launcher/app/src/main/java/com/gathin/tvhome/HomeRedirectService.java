@@ -61,7 +61,7 @@ public class HomeRedirectService extends Service {
             // Fire OS shows Amazon's home at boot before anything else: open over it once, shortly
             // after the watcher starts. Not on later onStartCommand calls, which would yank the user
             // back to the launcher three seconds after opening an app.
-            handler.postDelayed(this::openLauncher, 3000);
+            handler.postDelayed(this::openLauncher);
         }
         return START_STICKY;
     }
